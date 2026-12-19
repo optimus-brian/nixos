@@ -3,10 +3,9 @@
 {
   programs.git = {
     enable = true;
-    userName = "Brian Rieth";
-    userEmail = "rieth@me.com";
-
-    extraConfig = {
+    settings = {
+      user.name = "Brian Rieth";
+      user.email = "rieth@me.com";
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
@@ -14,25 +13,27 @@
       diff.colorMoved = "default";
       merge.conflictstyle = "diff3";
       rerere.enabled = true;
-    };
 
-    aliases = {
-      st = "status -sb";
-      co = "checkout";
-      br = "branch";
-      ci = "commit";
-      lg = "log --graph --oneline --decorate --all";
-      last = "log -1 HEAD --stat";
-    };
-
-    delta = {
-      enable = true;
-      options = {
-        navigate = true;
-        line-numbers = true;
-        side-by-side = true;
-        # syntax-theme kommt aus catppuccin-Modul
+      alias = {
+        st = "status -sb";
+        co = "checkout";
+        br = "branch";
+        ci = "commit";
+        lg = "log --graph --oneline --decorate --all";
+        last = "log -1 HEAD --stat";
       };
+    };
+  };
+
+  # home-manager 26.11: delta ist ein eigenes Modul (vorher programs.git.delta)
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      navigate = true;
+      line-numbers = true;
+      side-by-side = true;
+      # syntax-theme kommt aus catppuccin-Modul
     };
   };
 

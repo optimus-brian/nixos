@@ -6,18 +6,23 @@
     accent = "mauve";
   };
 
-  # Programme einzeln aktivieren (globales catppuccin.enable triggert vscode-Bug)
-  programs.bat.catppuccin.enable = true;
-  programs.fzf.catppuccin.enable = true;
-  programs.git.delta.catppuccin.enable = true;
-  programs.lazygit.catppuccin.enable = true;
-  programs.starship.catppuccin.enable = true;
-  programs.zellij.catppuccin.enable = true;
-  programs.waybar.catppuccin.enable = true;
-  programs.fuzzel.catppuccin.enable = true;
-  # programs.wezterm.catppuccin — gibt's in release-25.11 nicht, color_scheme bleibt hardcoded
-  services.mako.catppuccin.enable = true;
-  # programs.hyprlock.catppuccin.enable = true;
+  # catppuccin/nix 26.11: `catppuccin.enable` ist globaler Schalter,
+  # `autoEnable = false` verhindert Auto-Enroll aller Ports (vscode-Bug).
+  catppuccin.enable = true;
+  catppuccin.autoEnable = false;
+
+  # Programme einzeln aktivieren (neue Pfade: catppuccin.<port>.enable)
+  catppuccin.bat.enable = true;
+  catppuccin.fzf.enable = true;
+  catppuccin.delta.enable = true;
+  catppuccin.lazygit.enable = true;
+  catppuccin.starship.enable = true;
+  catppuccin.zellij.enable = true;
+  catppuccin.waybar.enable = true;
+  catppuccin.fuzzel.enable = true;
+  # catppuccin.wezterm — color_scheme bleibt bewusst hardcoded in wezterm.nix
+  catppuccin.mako.enable = true;
+  # catppuccin.hyprlock.enable = true;
   # → kollidiert mit unserer hyprlock-Config (definiert zusätzliches input-field + label)
   # → wir nutzen Brand-Farben in unserer Config direkt
 }

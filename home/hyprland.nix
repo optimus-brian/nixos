@@ -46,8 +46,10 @@ let
 in
 {
   wayland.windowManager.hyprland = {
+    # HM 26.11-Default ist "lua"; Config hier ist hyprlang (stateVersion 25.11)
+    configType = "hyprlang";
     enable = true;
-    package = inputs.hyprland.packages.${pkgs.system}.hyprland;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     xwayland.enable = true;
     systemd.variables = [ "--all" ];
 
@@ -247,7 +249,7 @@ in
         "size 1100 750, match:class btop-popup"
 
         "float on, match:class pavucontrol"
-        "float on, match:class blueberry.py"
+        "float on, match:class .*blueman-manager.*"
         "float on, match:class nm-connection-editor"
         "float on, match:title Picture-in-Picture"
       ];

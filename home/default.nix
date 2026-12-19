@@ -39,6 +39,8 @@
   # GTK Theme (Catppuccin Mocha Mauve)
   gtk = {
     enable = true;
+    # Legacy-Default explizit: GTK4 bekommt weiterhin dasselbe Theme
+    gtk4.theme = config.gtk.theme;
     theme = {
       name = "Catppuccin-Mocha-Standard-Mauve-Dark";
       package = pkgs.catppuccin-gtk.override {

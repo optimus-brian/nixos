@@ -91,6 +91,9 @@
   programs.neovim = {
     enable = true;
     defaultEditor = true;
+    # Legacy-Defaults (stateVersion 25.11) explizit, HM 26.11 hat sie auf false gesetzt
+    withRuby = true;
+    withPython3 = true;
     viAlias = true;
     vimAlias = true;
     extraPackages = with pkgs; [
@@ -100,9 +103,9 @@
       lua-language-server
       nil
       nixd
-      nodePackages.bash-language-server
-      nodePackages.typescript-language-server
-      nodePackages.vscode-langservers-extracted
+      bash-language-server
+      typescript-language-server
+      vscode-langservers-extracted
       pyright
     ];
   };
@@ -117,12 +120,12 @@
   # SSH-Config (private hosts)
   programs.ssh = {
     enable = true;
-    addKeysToAgent = "yes";
-    extraConfig = ''
-      Host *
-        ServerAliveInterval 60
-        ServerAliveCountMax 3
-    '';
+    # home-manager 26.11: addKeysToAgent/extraConfig -> settings."*"
+    settings."*" = {
+      AddKeysToAgent = "yes";
+      ServerAliveInterval = 60;
+      ServerAliveCountMax = 3;
+    };
   };
 
   # Syncthing für Vault-Sync
