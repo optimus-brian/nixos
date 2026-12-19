@@ -114,7 +114,7 @@ in
         format = "BT {status}";
         format-disabled = "";
         format-connected = "BT {device_alias}";
-        on-click = "blueberry";
+        on-click = "blueman-manager";
       };
 
       backlight = {
